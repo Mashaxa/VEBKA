@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация в MCS STORE | Создание аккаунта</title>
+    <meta name="description" content="Регистрация в MCS STORE. Создайте аккаунт для отслеживания заказов, получения скидок и персональных предложений. Быстрая регистрация.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Регистрация - MCS STORE">
+    <meta property="og:description" content="Создание аккаунта для покупок в киберспортивном магазине">
+    <meta property="og:image" content="/LOGO/Logo.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost/registration.html">
+    <link rel="shortcut icon" href="LOGO/Logo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/registration.css">
+    <link href="/dist/output.css" rel="stylesheet">
+</head>
+<body>
+    <header class="bg-gradient-to-r from-purple-600 to-purple-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="LOGO/Logo.jpg" alt="MCS STORE">
+                    <h1>MCS STORE</h1>
+                </div>
+                
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                
+                <nav id="main-nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="basket.html" class="nav-link">Корзина</a>
+                    <a href="registration.html" id="auth-link" class="nav-link active">Регистрация</a>
+                    <a href="AboutUs.html" class="nav-link">О нас</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="registration.html">Регистрация</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <aside class="sidebar" id="sidebar">
+                <h2>Категории</h2>
+                <a href="devais.html" class="sidebar-link">Девайсы</a>
+                <a href="acses.html" class="sidebar-link">Аксессуары</a>
+                <a href="odejda.html" class="sidebar-link">Одежда</a>
+                <a href="statuet.html" class="sidebar-link">Статуэтки</a>
+            </aside>
+
+            <main class="content">
+                <div class="registration-container">
+                    <!-- Переключение между регистрацией и входом -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" onclick="showRegister()">Регистрация</button>
+                        <button class="auth-tab" onclick="showLogin()">Вход</button>
+                    </div>
+                    
+                    <!-- Форма регистрации -->
+                    <div id="register-form">
+                        <h2 class="section-title">Создать аккаунт</h2>
+                        
+                        <form class="registration-form" id="register-form-element">
+                            <div class="form-group">
+                                <label for="name">Имя:</label>
+                                <input type="text" id="reg-name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="reg-email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Телефон:</label>
+                                <input type="tel" id="reg-phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Пароль:</label>
+                                <input type="password" id="reg-password" name="password" required minlength="6">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirm-password">Подтвердите пароль:</label>
+                                <input type="password" id="reg-confirm-password" name="confirm-password" required>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="agreement" name="agreement" required>
+                                <label for="agreement">Я согласен с условиями пользовательского соглашения</label>
+                            </div>
+                            
+                            <div class="error-message" id="reg-error"></div>
+                            
+                            <button type="button" class="register-btn" onclick="handleRegister()" id="register-btn">Зарегистрироваться</button>
+                            
+                            <div class="login-link">
+                                <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Форма входа -->
+                    <div id="login-form" style="display: none;">
+                        <h2 class="section-title">Войти в аккаунт</h2>
+                        
+                        <form class="registration-form" id="login-form-element">
+                            <div class="form-group">
+                                <label for="login-email">Email:</label>
+                                <input type="email" id="login-email-input" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password">Пароль:</label>
+                                <input type="password" id="login-password-input" name="password" required>
+                            </div>
+                            
+                            <div class="error-message" id="login-error"></div>
+                            
+                            <button type="button" class="register-btn" onclick="handleLogin()" id="login-btn">Войти</button>
+                            
+                            <div class="login-link">
+                                <p>Нет аккаунта? <a href="#" onclick="showRegister()">Зарегистрироваться</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h2>Контакты</h2>
+                    <p>ТЦ Арена Плаза, 1 этаж</p>
+                    <p>Пн-Вс 10.00 - 22.00</p>
+                    <p>г. Москва, Ленинградский пр-т, 36</p>
+                    <p>+7 968 222 75 29</p>
+                </div>
+                <div class="footer-right">
+                    <h3>Карта</h3>
+                    <img src="footer(KArta)/Снимок экрана 2025-10-06 122012.png" alt="Карта проезда к MCS STORE в ТЦ Арена Плаза, Москва" class="footer-map">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Наши скрипты -->
+    <script src="firebase-config.js"></script>
+    <script src="firebase-auth.js"></script>
+
+        <script>
+        // Гамбургер-меню для мобильных
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        });
+
+        // Sidebar
+        const sidebar = document.getElementById('sidebar');
+        const leftEdge = document.createElement('div');
+        leftEdge.className = 'sidebar-trigger';
+        document.body.appendChild(leftEdge);
+
+        leftEdge.addEventListener('mouseenter', () => {
+            sidebar.classList.add('active');
+        });
+
+        sidebar.addEventListener('mouseleave', () => {
+            sidebar.classList.remove('active');
+        });
+
+        // Переключение между формами
+        function showRegister() {
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('login-form').style.display = 'none';
+            document.querySelectorAll('.auth-tab')[0].classList.add('active');
+            document.querySelectorAll('.auth-tab')[1].classList.remove('active');
+            document.getElementById('reg-error').textContent = '';
+        }
+        
+        function showLogin() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+            document.querySelectorAll('.auth-tab')[0].classList.remove('active');
+            document.querySelectorAll('.auth-tab')[1].classList.add('active');
+            document.getElementById('login-error').textContent = '';
+        }
+
+        // Регистрация через Firebase
+        function handleRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const errorElement = document.getElementById('reg-error');
+            const btn = document.getElementById('register-btn');
+            
+            errorElement.textContent = '';
+            
+            // Базовая валидация
+            if (!name || !email || !password) {
+                errorElement.textContent = 'Заполните обязательные поля';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorElement.textContent = 'Пароли не совпадают';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorElement.textContent = 'Пароль должен содержать минимум 6 символов';
+                return;
+            }
+            
+            // Показываем загрузку
+            btn.textContent = 'Регистрация...';
+            btn.disabled = true;
+            
+            // Регистрация через Firebase
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Обновляем имя пользователя
+                    return userCredential.user.updateProfile({
+                        displayName: name
+                    });
+                })
+                .then(() => {
+                    // Сохраняем дополнительные данные в Firestore
+                    const user = firebase.auth().currentUser;
+                    if (user) {
+                        return firebase.firestore().collection('users').doc(user.uid).set({
+                            name: name,
+                            email: email,
+                            phone: phone,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    }
+                })
+                .then(() => {
+                    alert(`🎉 Регистрация успешна! Добро пожаловать, ${name}!`);
+                    window.location.href = 'profile.html';
+                })
+                .catch((error) => {
+                    btn.textContent = 'Зарегистрироваться';
+                    btn.disabled = false;
+                    
+                    console.error('Ошибка регистрации:', error);
+                    
+                    if (error.code === 'auth/email-already-in-use') {
+                        errorElement.textContent = 'Этот email уже используется';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorElement.textContent = 'Некорректный email';
+                    } else if (error.code === 'auth/weak-password') {
+                        errorElement.textContent = 'Слишком слабый пароль';
+                    } else {
+                        errorElement.textContent = 'Ошибка регистрации: ' + error.message;
+                    }
+                });
+        }
+
+        // Вход через Firebase
+        function handleLogin() {
+            const email = document.getElementById('login-email-input').value.trim();
+            const password = document.getElementById('login-password-input').value;
+            const errorElement = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+            
+            errorElement.textContent = '';
+            
+            if (!email || !password) {
+                errorElement.textContent = 'Заполните все поля';
+                return;
+            }
+            
+            btn.textContent = 'Вход...';
+            btn.disabled = true;
+            
+            // Вход через Firebase
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then(() => {
+                    alert('✅ Вход выполнен!');
+                    window.location.href = 'profile.html';
+                })
+                .catch((error) => {
+                    btn.textContent = 'Войти';
+                    btn.disabled = false;
+                    
+                    console.error('Ошибка входа:', error);
+                    
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                        errorElement.textContent = 'Неверный email или пароль';
+                    } else if (error.code === 'auth/user-disabled') {
+                        errorElement.textContent = 'Аккаунт заблокирован';
+                    } else {
+                        errorElement.textContent = 'Ошибка входа: ' + error.message;
+                    }
+                });
+        }
+
+        // Проверяем авторизацию при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Проверяем, зарегистрирован ли пользователь
+            firebase.auth().onAuthStateChanged((user) => {
+                const authLink = document.getElementById('auth-link');
+                
+                if (user && authLink) {
+                    authLink.textContent = 'Профиль';
+                    authLink.href = 'profile.html';
+                }
+            });
+        });
+    </script>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина покупок - MCS STORE | Оформление заказа</title>
+    <meta name="description" content="Корзина покупок MCS STORE. Оформление заказа геймерских товаров с доставкой по России. Безопасная оплата, гарантия качества.">
+    <meta name="robots" content="noindex, follow">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Корзина покупок - MCS STORE">
+    <meta property="og:description" content="Оформление заказа геймерских товаров">
+    <meta property="og:image" content="/LOGO/Logo.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost/basket.html">
+    <link rel="shortcut icon" href="LOGO/Logo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/basket.css">
+    <link href="/dist/output.css" rel="stylesheet">
+</head>
+<body>
+        <header class="bg-gradient-to-r from-purple-600 to-purple-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="LOGO/Logo.jpg" alt="MCS STORE">
+                    <h1>MCS STORE</h1>
+                </div>
+                
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                
+                <nav id="main-nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="basket.html" class="nav-link active">Корзина</a>
+                    <a href="registration.html" id="auth-link" class="nav-link">Регистрация</a>
+                    <a href="AboutUs.html" class="nav-link">О нас</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="basket.html">Корзина</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <aside class="sidebar" id="sidebar">
+                <h2>Категории</h2>
+                <a href="devais.html" class="sidebar-link">Девайсы</a>
+                <a href="acses.html" class="sidebar-link">Аксессуары</a>
+                <a href="odejda.html" class="sidebar-link">Одежда</a>
+                <a href="statuet.html" class="sidebar-link">Статуэтки</a>
+            </aside>
+
+            <main class="content">
+                <h2 class="section-title">Ваша корзина</h2>
+                
+                <div class="basket-items" id="basket-items">
+                    <!-- Товары будут добавляться динамически -->
+                </div>
+                
+                <div class="empty-basket" id="empty-basket">
+                    <h3>Корзина пуста</h3>
+                    <p>Добавьте товары из каталога</p>
+                    <a href="index.html" class="continue-shopping">Продолжить покупки</a>
+                </div>
+                
+                <div class="basket-summary" id="basket-summary">
+                    <div class="total">
+                        <h3>Итого: <span id="total-price">0</span> ₽</h3>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h2>Контакты</h2>
+                    <p>ТЦ Арена Плаза, 1 этаж</p>
+                    <p>Пн-Вс 10.00 - 22.00</p>
+                    <p>г. Москва, Ленинградский пр-т, 36</p>
+                    <p>+7 968 222 75 29</p>
+                </div>
+                <div class="footer-right">
+                    <h3>Карта</h3>
+                    <img src="footer(KArta)/Снимок экрана 2025-10-06 122012.png" alt="Карта проезда к MCS STORE в ТЦ Арена Плаза, Москва" class="footer-map">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase подключаем без async/defer -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+<!-- Ваш конфиг подключаем без defer -->
+<script src="firebase-config.js"></script>
+
+<script>
+    // Гамбургер-меню для мобильных
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        const nav = document.getElementById('main-nav');
+        nav.classList.toggle('active');
+    });
+
+    // Функция для выезжающего sidebar
+    const sidebar = document.getElementById('sidebar');
+    const leftEdge = document.createElement('div');
+    leftEdge.className = 'sidebar-trigger';
+    document.body.appendChild(leftEdge);
+
+    leftEdge.addEventListener('mouseenter', () => {
+        sidebar.classList.add('active');
+    });
+
+    sidebar.addEventListener('mouseleave', () => {
+        sidebar.classList.remove('active');
+    });
+
+    // ПРОСТАЯ ЛОГИКА КОРЗИНЫ (замените всю старую логику на эту)
+    function showBasket() {
+        const cart = getCart(); // Используем функцию из firebase-config.js
+        const basketItems = document.getElementById('basket-items');
+        const emptyBasket = document.getElementById('empty-basket');
+        const basketSummary = document.getElementById('basket-summary');
+        const totalPriceElement = document.getElementById('total-price');
+
+        basketItems.innerHTML = '';
+
+        if (cart.length === 0) {
+            emptyBasket.style.display = 'block';
+            basketSummary.style.display = 'none';
+        } else {
+            emptyBasket.style.display = 'none';
+            basketSummary.style.display = 'block';
+
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalPrice += item.price * item.quantity;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'basket-item';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p class="price">${item.price} ₽</p>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart('${item.id}')">Удалить</button>
+                `;
+                basketItems.appendChild(itemElement);
+            });
+
+            totalPriceElement.textContent = totalPrice;
+        }
+    }
+
+    function checkout() {
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert('Корзина пуста!');
+            return;
+        }
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        alert(`Заказ оформлен! Сумма: ${total} ₽\nСпасибо за покупку!`);
+        
+        clearCart();
+        showBasket();
+    }
+
+    // Показываем корзину при загрузке
+    document.addEventListener('DOMContentLoaded', showBasket);
+</script>
+</body>
+</html>

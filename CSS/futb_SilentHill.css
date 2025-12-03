@@ -1,0 +1,37 @@
+body {
+    overflow-x: hidden;
+    background-color: #f6f3f3;
+}
+head  {
+    border-radius: 10px;
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 27px; 
+    padding: 15px 20px;
+    background-color: #973573;
+}
+header h1 {
+    margin: 0px 10px;
+    color: #16031b;
+    font-size: 28px;
+}
+header img {
+    height: 60px; 
+    width: 60px;
+    margin: -25px;
+}
+.Navigate {
+margin-left: auto;
+display: flex;
+gap: 13px;
+}
+.Navig {
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    color: whitesmoke;
+    text-decoration: none;
+    background-color: #430931;
+}
